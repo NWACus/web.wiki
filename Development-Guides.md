@@ -16,7 +16,7 @@ Frontend features include:
 - Built-in image optimization
 - API routes for backend logic
 
-See [[Revalidation Documentation](https://claude.ai/docs/revalidation.md)](/docs/revalidation.md) for ISR cache strategies.
+See [Revalidation Documentation](/NWACus/web/blob/main/docs/revalidation.md) for ISR cache strategies.
 
 ## Email Development
 
@@ -45,7 +45,7 @@ export default function MyEmail() {
 }
 
 export const PreviewProps = {
-  userName: 'John Doe',
+  userName: 'Jane Doe',
   inviteLink: 'https://example.com/invite'
 }
 ```
@@ -79,16 +79,10 @@ When modifying the Payload schema:
 
 This application uses Next.js Incremental Static Regeneration (ISR) for optimized performance.
 
-See [[Revalidation Documentation](https://claude.ai/docs/revalidation.md)](/docs/revalidation.md) for details on cache strategies and invalidation patterns.
+See [Revalidation Documentation](/NWACus/web/blob/main/docs/revalidation.md) for details on cache strategies and invalidation patterns.
 
 ## Using Claude via GitHub Issues
 
 Approved team members (part of the `claude-users` team) can request code changes by creating GitHub issues mentioning `@claude`.
 
-See [[Claude GitHub Issues Guide](https://claude.ai/docs/claude-github-issues.md)](/docs/claude-github-issues.md) for detailed instructions and best practices.
-
-## Static Generation and Revalidation
-
-This application uses Next.js Incremental Static Regeneration (ISR) for optimized performance.
-
-See [[Revalidation Documentation](https://claude.ai/docs/revalidation.md)](/docs/revalidation.md) for details on cache strategies and invalidation patterns.
+See [Claude GitHub Issues Guide](/NWACus/web/blob/main/docs/claude-github-issues.md) for detailed instructions and best practices.
