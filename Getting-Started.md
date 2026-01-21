@@ -59,6 +59,6 @@ pnpm seed:standalone
 
 ## Next Steps
 
-- See [[Database Setup](https://claude.ai/chat/Database-Setup)](Database-Setup) for detailed database configuration
-- See [[Configuration](https://claude.ai/chat/Configuration)](Configuration) for environment variables and local subdomains
-- See [[Development Guides](https://claude.ai/chat/Development-Guides)](Development-Guides) for frontend and email development
+- See [Database Setup](Database-Setup) for detailed database configuration
+- See [Configuration](Configuration) for environment variables and local subdomains
+- See [Development Guides](Development-Guides) for code guidelines
