@@ -8,9 +8,15 @@ When working on the frontend, you can use the in-repo seeded database and be up 
 pnpm dev
 ```
 
-The application uses Next.js app router. See the Next.js documentation for routing and data fetching best practices.
+The application uses Next.js app router with middleware-based tenant routing. Requests from subdomains (like `dvac.localhost`) are dynamically rewritten to serve the appropriate tenant's content. See the middleware at `src/middleware.ts` for details on how routing works.
 
-We also added a [Coding Guide](https://github.com/NWACus/web/blob/main/docs/coding-guide.md)
+Frontend features include:
+- Server and client components
+- Incremental Static Regeneration (ISR) for optimized performance
+- Built-in image optimization
+- API routes for backend logic
+
+See [[Revalidation Documentation](https://claude.ai/docs/revalidation.md)](/docs/revalidation.md) for ISR cache strategies.
 
 ## Email Development
 
@@ -68,6 +74,12 @@ When modifying the Payload schema:
 2. Test changes against a development database
 3. Run `pnpm seed` or `pnpm reseed` to verify migrations work correctly
 4. Back up your updated database as the new seed reference
+
+## Static Generation and Revalidation
+
+This application uses Next.js Incremental Static Regeneration (ISR) for optimized performance.
+
+See [[Revalidation Documentation](https://claude.ai/docs/revalidation.md)](/docs/revalidation.md) for details on cache strategies and invalidation patterns.
 
 ## Using Claude via GitHub Issues
 
