@@ -43,7 +43,7 @@ Edit `C:\Windows\System32\drivers\etc\hosts` and add:
 
 ### How It Works
 
-The application uses Next.js middleware to dynamically route requests from these subdomains to the appropriate tenant. See [[Architecture](https://claude.ai/chat/Architecture)](Architecture) for more details on the tenant lookup system.
+The application uses Next.js middleware (`src/middleware.ts`) to dynamically route requests from these subdomains to the appropriate tenant. Requests are rewritten based on subdomains, custom domains, or direct domain access—allowing multiple URLs to serve the same tenant-specific content.
 
 ## Local Email Setup
 
@@ -69,7 +69,25 @@ All emails sent from your local environment will be captured in the sandbox, reg
 
 Always use the custom `sendEmail` function from `./src/utilities/email/sendEmail.ts` when sending emails. This function automatically adds our default `replyTo` address, which is essential for email receiving functionality.
 
-## Pre-commit Hooks
+## Tenant Lookup System
+
+The application uses **Vercel Edge Config** for fast, globally distributed tenant lookups.
+
+### How It Works
+
+The system operates with these priorities:
+
+1. **Edge Config Lookup** (primary) - Fast tenants lookup (~10ms globally)
+2. **Cached API Route** (fallback) - Database query with 5-minute cache when Edge Config fails
+
+### Infra
+
+We have two edge config stores in Vercel:
+
+1. For prod environment `avy-edge-config-prod`
+2. For preview environments `avy-edge-config-preview`
+
+   NOTE: This should also be used for local dev. Our preview environments still use our seed script so these values _should_ be in sync with our local environments. The preview edge config can updated manually in Vercel if you need additional tenants in your local env.
 
 This project uses Husky and lint-staged to format staged files before committing.
 
