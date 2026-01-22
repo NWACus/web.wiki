@@ -1,38 +1,57 @@
 Get up and running with the Avalanche Center Websites project in minutes.
 
-## Quick Start
+Detailed guide for creating and managing local databases for development. Start by pulling down the repo.
 
-Here are some stuff to get your local environment set up. Start by pulling down the repo and installing dependencies.
+## Creating a New Database
+
+If you need to start fresh with a new database:
+
+1. Create the `.env` file entry:
+
+```shell
+cp .env.example .env
+```
+
+2. Initialize the database:
+
+```shell
+sqlite3 dev.db
+```
+
+3. In the SQLite console, enable WAL mode for better concurrency:
+
+```sqlite
+PRAGMA journal_mode=WAL;
+.quit
+```
+
+## Installing Dependencies
+
+After creating your database:
 
 ```shell
 pnpm i
 ```
 
-## Seeding Methods
+## Seeding Your Database
 
-Get started with a fresh database with complete seed data:
+Use one of the convenience scripts:
 
-```shell
-pnpm seed
-```
+- `pnpm seed` - Fresh database and full seed with Next.js dev server 
+- `pnpm seed:standalone` - Seed only, faster (no dev server)
+- `pnpm bootstrap` - Quick setup with single admin user
 
-### Updating Seed Data
 
-If you've modified the seed data or schema, you must have `pnpm dev` running:
+## Updating the Seed Database
 
-```shell
-pnpm reseed
-```
+When you make changes to the schema or seed data:
 
-This incrementally updates only the values that changed.
+1. Start with your current database
+2. Make your changes and test them
+3. Have `pnpm dev` running
+3. Run `pnpm reseed` to update only the changed values
+4. Back up the database to use as your new seed reference
 
-### Standalone Seed
-
-To run the seed without starting the Next.js dev server (faster):
-
-```shell
-pnpm seed:standalone
-```
 
 ## Starting the app
 
@@ -42,13 +61,12 @@ Then start the development server:
 pnpm dev
 ```
 
-Visit `localhost:3000` to see out AvyFX homepage. 
-To see an individual avy site, include the slug in the URL `SLUG.localhost:3000`
-Log in to the admin panel at `localhost:3000/admin` with the bootstrap user credentials.
+* Visit `localhost:3000` to see out AvyFX homepage. 
+* To see an individual avy site, include the slug in the URL `SLUG.localhost:3000`
+* Log in to the admin panel at `localhost:3000/admin` with the bootstrap user credentials.
 
 
 ## Next Steps
 
-- See [Database Setup](Database-Setup) for detailed database configuration
 - See [Configuration](Configuration) for environment variables and local subdomains
 - See [Development Guides](Development-Guides) for code guidelines
