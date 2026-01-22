@@ -23,7 +23,7 @@ For detailed instructions, see the [GitHub GPG Key Generation Guide](https://doc
 1. Export your public key
 2. Add it to your GitHub account settings
 
-See the [GitHub GPG Key Setup Guide]((https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account).
+See the [GitHub GPG Key Setup Guide](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account).
 
 #### Step 3: Configure Git to Sign Commits
 
