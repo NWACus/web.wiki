@@ -45,7 +45,7 @@ See [Claude GitHub Issues Guide](/NWACus/web/blob/main/docs/claude-github-issues
 ## Reviewing Pull Requests with Turso
 
 When reviewing PRs with significant database changes, you can clone the preview database instead of re-seeding:
-
+```bash
 # Install turso CLI
 # (See https://docs.turso.tech/cli/installation)
 
@@ -53,3 +53,4 @@ When reviewing PRs with significant database changes, you can clone the preview 
 branch="skuznets/some-feature-thing"
 turso db shell "payloadcms-preview-${branch//[^a-z0-9\-]/x}" .dump | sqlite3 dev.db
 This is faster than running the seed script when reviewing pull requests.
+```
