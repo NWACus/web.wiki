@@ -1,4 +1,4 @@
-# AvyFx Wiki
+# AvyWeb Wiki
 
 - **[Contributing](https://github.com/NWACus/web/wiki/Contributing)** - Start here! How to contribute to the project
 - **[Getting Started](https://github.com/NWACus/web/wiki/Getting-Started)** - First-time setup and local development
