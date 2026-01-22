@@ -18,12 +18,13 @@ We have two edge config stores in Vercel:
 
    NOTE: This should also be used for local dev. Our preview environments still use our seed script so these values _should_ be in sync with our local environments. The preview edge config can updated manually in Vercel if you need additional tenants in your local env.
 
-This project uses Husky and lint-staged to format staged files before committing.
+
+## Enabling pre-commit hook with Husky
+
+This repo uses [Husky](https://typicode.github.io/husky/) and [lint-staged](https://github.com/lint-staged/lint-staged) to run a pre-commit hook that affects staged files. This ensures code formatting consistency across the project. Our pre-commit hook formats staged files before committing. 
 
 The pre-commit hook is automatically configured when you run `pnpm install`. If it's not running, manually configure it:
 
 ```shell
 pnpm prepare
 ```
-
-This ensures code formatting consistency across the project.
