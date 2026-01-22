@@ -28,3 +28,15 @@ The pre-commit hook is automatically configured when you run `pnpm install`. If 
 ```shell
 pnpm prepare
 ```
+
+## Static Generation and Revalidation
+
+This application uses Next.js Incremental Static Regeneration (ISR) for optimized performance.
+
+See [Revalidation Documentation](/NWACus/web/blob/main/docs/revalidation.md) for details on cache strategies and invalidation patterns.
+
+## Using Claude via GitHub Issues
+
+Approved team members (part of the `claude-users` team) can request code changes by creating GitHub issues mentioning `@claude`.
+
+See [Claude GitHub Issues Guide](/NWACus/web/blob/main/docs/claude-github-issues.md) for detailed instructions and best practices.
