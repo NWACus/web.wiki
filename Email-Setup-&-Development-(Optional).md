@@ -1,34 +1,5 @@
 Set up your local environment, secrets, and subdomains.
 
-## Setting Up Local Subdomains
-
-To test tenant-scoped subdomains on your local machine, add the following entries to your hosts file:
-
-### macOS
-
-Edit `/etc/hosts` and add:
-
-```
-127.0.0.1       dvac.localhost
-127.0.0.1       nwac.localhost
-127.0.0.1       sac.localhost
-127.0.0.1       snfac.localhost
-```
-
-### Windows
-
-Edit `C:\Windows\System32\drivers\etc\hosts` and add:
-
-```
-127.0.0.1       dvac.localhost
-127.0.0.1       nwac.localhost
-127.0.0.1       sac.localhost
-127.0.0.1       snfac.localhost
-```
-
-### How It Works
-
-The application uses Next.js middleware (`src/middleware.ts`) to dynamically route requests from these subdomains to the appropriate tenant. Requests are rewritten based on subdomains, custom domains, or direct domain access—allowing multiple URLs to serve the same tenant-specific content.
 
 ## Local Email Setup
 
