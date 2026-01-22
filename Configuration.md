@@ -1,20 +1,5 @@
 Set up your local environment, secrets, and subdomains.
 
-## Environment Variables
-
-You'll need to add two secret keys to your `.env` file. These are not stored in the repository for security reasons.
-
-**Contact a member of the dev team** to get these values, or check your password manager (TODO: add to shared password manager).
-
-### Required Variables
-
-```
-DATABASE_URI=file:./dev.db
-# Two additional secret keys from the dev team
-```
-
-See `.env.example` for the complete list of available configuration options.
-
 ## Setting Up Local Subdomains
 
 To test tenant-scoped subdomains on your local machine, add the following entries to your hosts file:
