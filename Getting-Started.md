@@ -54,6 +54,27 @@ When you make changes to the schema or seed data:
 3. Run `pnpm reseed` to update only the changed values
 4. Back up the database to use as your new seed reference
 
+## Setting Up Local Subdomains
+
+To test tenant-scoped subdomains on your local machine, add the following entries to your hosts file:
+
+Add the following entries to your hosts file:
+
+- **macOS:** Edit `/etc/hosts`
+- **Windows:** Edit `C:\Windows\System32\drivers\etc\hosts`
+
+```
+127.0.0.1       dvac.localhost
+127.0.0.1       nwac.localhost
+127.0.0.1       sac.localhost
+127.0.0.1       snfac.localhost
+```
+
+
+
+### How It Works
+
+The application uses Next.js middleware (`src/middleware.ts`) to dynamically route requests from these subdomains to the appropriate tenant. Requests are rewritten based on subdomains, custom domains, or direct domain access—allowing multiple URLs to serve the same tenant-specific content.
 
 ## Starting the app
 
