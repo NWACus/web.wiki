@@ -6,24 +6,26 @@ Detailed guide for creating and managing local databases for development. Start 
 
 If you need to start fresh with a new database:
 
-1. Create the `.env` file entry:
+1. Create the `.env` file. You'll need to add two secret keys to your `.env` file. These are not stored in the repository for security reasons.
 
-```shell
-cp .env.example .env
-```
+    ```shell
+    cp .env.example .env
+    ```
+    > **Contact a member of the dev team** to get required secret values
+    > (TODO: add to shared password manager).
 
 2. Initialize the database:
 
-```shell
-sqlite3 dev.db
-```
+    ```shell
+    sqlite3 dev.db
+    ```
 
 3. In the SQLite console, enable WAL mode for better concurrency:
 
-```sqlite
-PRAGMA journal_mode=WAL;
-.quit
-```
+    ```sqlite
+    PRAGMA journal_mode=WAL;
+    .quit
+    ```
 
 ## Installing Dependencies
 
