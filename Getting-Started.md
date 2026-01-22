@@ -89,9 +89,3 @@ pnpm dev
 * Visit `localhost:3000` to see out AvyFX homepage. 
 * To see an individual avy site, include the slug in the URL `SLUG.localhost:3000`
 * Log in to the admin panel at `localhost:3000/admin` with the bootstrap user credentials.
-
-
-## Next Steps
-
-- See [Configuration](Configuration) for environment variables and local subdomains
-- See [Development Guides](Development-Guides) for code guidelines
