@@ -40,3 +40,16 @@ See [Revalidation Documentation](/NWACus/web/blob/main/docs/revalidation.md) for
 Approved team members (part of the `claude-users` team) can request code changes by creating GitHub issues mentioning `@claude`.
 
 See [Claude GitHub Issues Guide](/NWACus/web/blob/main/docs/claude-github-issues.md) for detailed instructions and best practices.
+
+
+## Reviewing Pull Requests with Turso
+
+When reviewing PRs with significant database changes, you can clone the preview database instead of re-seeding:
+
+# Install turso CLI
+# (See https://docs.turso.tech/cli/installation)
+
+# Clone the preview database locally
+branch="skuznets/some-feature-thing"
+turso db shell "payloadcms-preview-${branch//[^a-z0-9\-]/x}" .dump | sqlite3 dev.db
+This is faster than running the seed script when reviewing pull requests.
