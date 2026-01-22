@@ -1,47 +1,24 @@
 Get up and running with the Avalanche Center Websites project in minutes.
 
-## Quick Start (Bootstrap Method)
+## Quick Start
 
-The fastest way to get started is using the bootstrap script:
+Here are some stuff to get your local environment set up. Start by pulling down the repo and installing dependencies.
 
 ```shell
 pnpm i
-pnpm bootstrap
 ```
 
-This command will:
-- Create a new database file
-- Add a `bootstrap@avy.com` user with super-admin rights
-- Grant access to three tenants
-- Prepare the environment for development
+## Seeding Methods
 
-Then start the development server:
-
-```shell
-pnpm dev
-```
-
-Log in to the admin panel at `localhost:3000/admin` with the bootstrap user credentials.
-
-## Alternative: Seeding Method
-
-If you prefer to set up a fresh database with complete seed data:
+Get started with a fresh database with complete seed data:
 
 ```shell
 pnpm seed
 ```
 
-Then start development:
-
-```shell
-pnpm dev
-```
-
-You can log in with any of the users defined in the seed data.
-
 ### Updating Seed Data
 
-If you've modified the seed data or schema:
+If you've modified the seed data or schema, you must have `pnpm dev` running:
 
 ```shell
 pnpm reseed
@@ -56,6 +33,19 @@ To run the seed without starting the Next.js dev server (faster):
 ```shell
 pnpm seed:standalone
 ```
+
+## Starting the app
+
+Then start the development server:
+
+```shell
+pnpm dev
+```
+
+Visit `localhost:3000` to see out AvyFX homepage. 
+To see an individual avy site, include the slug in the URL `SLUG.localhost:3000`
+Log in to the admin panel at `localhost:3000/admin` with the bootstrap user credentials.
+
 
 ## Next Steps
 
