@@ -1,8 +1,22 @@
 # AvyFx Wiki
 
+- **[Contributing](https://github.com/NWACus/web/wiki/Contributing)** - Start here! How to contribute to the project
 - **[Getting Started](https://github.com/NWACus/web/wiki/Getting-Started)** - First-time setup and local development
-- **[Configuration](https://github.com/NWACus/web/wiki/Configuration)** - Environment variables and local subdomains
-- **[Development Guides](https://github.com/NWACus/web/wiki/Development-Guides)** - Frontend, emails, and schema development
-
 - **[Git Workflow](https://github.com/NWACus/web/wiki/Git-Workflow)** - Commit signing and best practices
-- **[Contributing](https://github.com/NWACus/web/wiki/Contributing)** - How to contribute to the project
+
+
+***
+
+
+- **[Misc](Misc)** - information that is important but still needs a home
+
+```
+                    __  __
+ ,_ o              /_/  \_\                   O_/
+/ //\,              _\/\/_               _ /\//)
+ \>> |           /\_\_\/_/_/\           ( `/(/_
+  \\,            \/ /_/\_\ \/            `. `./
+                   __/\/\__                `._) 
+                   \_\  /_/
+
+```
