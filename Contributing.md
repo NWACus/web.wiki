@@ -126,4 +126,4 @@ Don't hesitate to ask! The team is here to help. You can:
 - **Bug?** Open an issue with reproduction steps
 - **Documentation unclear?** Let us know so we can improve it or feel free to make a PR to update it yourself
 
-Thank you for contributing! ⛷️ 🏂🏼 
+Thank you for contributing!
