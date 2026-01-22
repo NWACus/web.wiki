@@ -46,7 +46,7 @@ Use one of the convenience scripts:
 - `pnpm bootstrap` - Quick setup with single admin user
 
 
-## Updating the Seed Database
+### Updating the Seed Database
 
 When you make changes to the schema or seed data:
 
@@ -86,6 +86,14 @@ Then start the development server:
 pnpm dev
 ```
 
+### Access the app
+Once a database file is chosen and the development server is started:
+
 * Visit `localhost:3000` to see out AvyFX homepage. 
 * To see an individual avy site, include the slug in the URL `SLUG.localhost:3000`
-* Log in to the admin panel at `localhost:3000/admin` with the bootstrap user credentials.
+* Log in to the admin panel at `localhost:3000/admin` with credentials (see [seed script](https://github.com/NWACus/web/blob/main/src/endpoints/seed/index.ts#L532-L590) for list of credentials)
+
+
+
+## Next Steps
+- See [Git Workflow](Git-Workflow) for guidelines for commits, required signing, and collaborative development.
