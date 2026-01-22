@@ -16,14 +16,14 @@ gpg --full-generate-key
 
 Use the same name and email as your GitHub account for the key.
 
-For detailed instructions, see the [[GitHub GPG Key Generation Guide](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key)](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key).
+For detailed instructions, see the [GitHub GPG Key Generation Guide](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key).
 
 #### Step 2: Add Your GPG Key to GitHub
 
 1. Export your public key
 2. Add it to your GitHub account settings
 
-See the [[GitHub GPG Key Setup Guide](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account)](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account).
+See the [GitHub GPG Key Setup Guide]((https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account).
 
 #### Step 3: Configure Git to Sign Commits
 
