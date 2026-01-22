@@ -11,8 +11,10 @@ If you need to start fresh with a new database:
     ```shell
     cp .env.example .env
     ```
-    > **Contact a member of the dev team** to get required secret values
-    > (TODO: add to shared password manager).
+
+  > [!IMPORTANT]
+  > **Contact a member of the dev team** to get required secret values
+  > (TODO: add to shared password manager).
 
 2. Initialize the database:
 
