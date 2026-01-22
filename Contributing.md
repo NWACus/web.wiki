@@ -5,7 +5,7 @@ Please fill out our [tech volunteer form](https://nwac.us/technology-volunteer-o
 ## Getting Started
 
 1. **Set up your development environment** - Follow the [Getting Started](Getting-Started) guide
-2. **Understand our development guide** - Read the [Development Guide](Development-Guide) page
+2. **Understand our development guide** - Read the [Coding Guide](https://github.com/NWACus/web/blob/main/docs/coding-guide.md) page
 3. **Review this guide** - Continue below for contribution guidelines
 
 ## Finding Work
