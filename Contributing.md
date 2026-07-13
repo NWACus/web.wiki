@@ -1,4 +1,4 @@
-Thank you for your interest in contributing to the Avalanche Center Websites project! This guide will help you make meaningful contributions.
+Thank you for your interest in contributing to the AvyWeb! This guide will help you make meaningful contributions.
 
 Please fill out our [tech volunteer form](https://nwac.us/technology-volunteer-outreach/) so we know who you are and what you're interested in!
 
