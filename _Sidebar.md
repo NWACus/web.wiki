@@ -1,0 +1,6 @@
+- [Home](Home)
+- [Contributing](Contributing)
+- [Getting Started](Getting-Started)
+- [Git Workflow](Git-Workflow)
+- [Misc](Misc)
+- [Email Setup & Development (Optional)](Email-Setup-&-Development-(Optional))
