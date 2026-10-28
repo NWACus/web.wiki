@@ -60,8 +60,8 @@ You should see "gpg: Good signature" in the output.
 2. Make your changes and commit them (with proper signing)
 3. Push your branch and create a pull request
 4. Request review from team members
-5. All checks must pass before merging
-6. Squash or rebase commits as needed before merge
+5. All required status checks must pass
+6. Approved PRs merge through the merge queue
 
 ## Best Practices
 

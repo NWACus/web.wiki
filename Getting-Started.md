@@ -1,37 +1,39 @@
 Get up and running with the Avalanche Center Websites project in minutes.
 
-Detailed guide for creating and managing local databases for development. Start by pulling down the repo.
+## Prerequisites
 
-## Creating a New Database
-
-If you need to start fresh with a new database:
-
-1. Create the `.env` file. You'll need to add two secret keys to your `.env` file. These are not stored in the repository for security reasons.
-
-    ```shell
-    cp .env.example .env
-    ```
-
-  > [!IMPORTANT]
-  > **Contact a member of the dev team** to get required secret values
-  > (TODO: add to shared password manager).
-
-2. Initialize the database:
+- **Node** 24.x
+- **pnpm** 10.28 (the version is pinned in `package.json` `packageManager`; `corepack enable` picks it up)
+- **sqlite3** CLI (used by the seed scripts)
+- **[`drift`](https://github.com/fiberplane/drift)** - the pre-commit hook runs `pnpm drift:check`, which needs the `drift` binary on your PATH. It's a standalone binary, so `pnpm install` won't provide it:
 
     ```shell
-    sqlite3 dev.db
+    brew install fiberplane/tap/drift   # macOS / Linux
     ```
 
-3. In the SQLite console, enable WAL mode for better concurrency:
+Then clone the repo.
 
-    ```sqlite
-    PRAGMA journal_mode=WAL;
-    .quit
-    ```
+## Configuring Your Environment
+
+Create the `.env` file:
+
+```shell
+cp .env.example .env
+```
+
+> [!IMPORTANT]
+> **Contact a member of the dev team** to get required secret values
+> (TODO: add to shared password manager).
+
+The seed script needs a password for the seeded users. For local dev, add this to `.env` to use the default password `localpass`:
+
+```shell
+ALLOW_SIMPLE_PASSWORDS=true
+```
+
+Or set `PAYLOAD_SEED_PASSWORD` to choose your own.
 
 ## Installing Dependencies
-
-After creating your database:
 
 ```shell
 pnpm i
@@ -39,12 +41,10 @@ pnpm i
 
 ## Seeding Your Database
 
-Use one of the convenience scripts:
+The seed scripts create `dev.db` (in WAL mode) for you, replacing any existing one. There's no need to create the database by hand.
 
-- `pnpm seed` - Fresh database and full seed with Next.js dev server 
+- `pnpm seed` - Fresh database and full seed with Next.js dev server
 - `pnpm seed:standalone` - Seed only, faster (no dev server)
-- `pnpm bootstrap` - Quick setup with single admin user
-
 
 ### Updating the Seed Database
 
@@ -53,14 +53,12 @@ When you make changes to the schema or seed data:
 1. Start with your current database
 2. Make your changes and test them
 3. Have `pnpm dev` running
-3. Run `pnpm reseed` to update only the changed values
-4. Back up the database to use as your new seed reference
+4. Run `pnpm reseed` to update only the changed values
+5. Back up the database to use as your new seed reference
 
 ## Setting Up Local Subdomains
 
 To test tenant-scoped subdomains on your local machine, add the following entries to your hosts file:
-
-Add the following entries to your hosts file:
 
 - **macOS:** Edit `/etc/hosts`
 - **Windows:** Edit `C:\Windows\System32\drivers\etc\hosts`
@@ -71,8 +69,6 @@ Add the following entries to your hosts file:
 127.0.0.1       sac.localhost
 127.0.0.1       snfac.localhost
 ```
-
-
 
 ### How It Works
 
@@ -87,13 +83,14 @@ pnpm dev
 ```
 
 ### Access the app
-Once a database file is chosen and the development server is started:
+Once the database is seeded and the development server is started:
 
-* Visit `localhost:3000` to see out AvyFX homepage. 
+* Visit `localhost:3000` to see our AvyFX homepage.
 * To see an individual avy site, include the slug in the URL `SLUG.localhost:3000`
-* Log in to the admin panel at `localhost:3000/admin` with credentials (see [seed script](https://github.com/NWACus/web/blob/main/src/endpoints/seed/index.ts#L532-L590) for list of credentials)
+* Log in to the admin panel at `localhost:3000/admin` as `admin@avy.com` (super admin) using the seed password above. See the [seed script](https://github.com/NWACus/web/blob/main/src/endpoints/seed/index.ts#L618-L698) for the full list of seeded users and roles.
 
-
+If something doesn't work, check [Troubleshooting](https://github.com/NWACus/web/blob/main/docs/troubleshooting.md).
 
 ## Next Steps
 - See [Git Workflow](Git-Workflow) for guidelines for commits, required signing, and collaborative development.
+- See [Developer Docs](Home#developer-docs) for architecture and coding guides.

@@ -21,7 +21,15 @@ We have two edge config stores in Vercel:
 
 ## Enabling pre-commit hook with Husky
 
-This repo uses [Husky](https://typicode.github.io/husky/) and [lint-staged](https://github.com/lint-staged/lint-staged) to run a pre-commit hook that affects staged files. This ensures code formatting consistency across the project. Our pre-commit hook formats staged files before committing. 
+This repo uses [Husky](https://typicode.github.io/husky/) and [lint-staged](https://github.com/lint-staged/lint-staged) to run a pre-commit hook. It runs, in order:
+
+1. `lint-staged` - formats staged files with Prettier
+2. `pnpm tsc` - type checking
+3. `pnpm test` - unit tests
+4. `pnpm drift:check` - flags docs whose bound code changed (needs the `drift` binary, see [Getting Started](Getting-Started#prerequisites) and [Doc Drift](https://github.com/NWACus/web/blob/main/docs/doc-drift.md))
+5. `pnpm fallow:audit --ci` - dead code and duplication in changed files
+6. `.husky/check-migrations` - flags potentially destructive migrations
+
 
 The pre-commit hook is automatically configured when you run `pnpm install`. If it's not running, manually configure it:
 
@@ -52,5 +60,6 @@ When reviewing PRs with significant database changes, you can clone the preview 
 # Clone the preview database locally
 branch="skuznets/some-feature-thing"
 turso db shell "payloadcms-preview-${branch//[^a-z0-9\-]/x}" .dump | sqlite3 dev.db
-This is faster than running the seed script when reviewing pull requests.
 ```
+
+This is faster than running the seed script when reviewing pull requests.

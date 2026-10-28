@@ -47,6 +47,8 @@ You can email us at [developer@nwac.us](mailto:developer@nwac.us) to request to 
 
     **Database changes:** Test against a fresh seeded database
     - Update the Payload schema definition
+    - Generate a migration: `pnpm payload migrate:create <descriptive_name>`
+    - Check it with `pnpm migrate:check` (see [migration safety](https://github.com/NWACus/web/blob/main/docs/migration-safety.md))
     - Test against a fresh database
     - Document schema changes in PR description and note any data migrations needed
     - Update seed data if necessary
@@ -66,8 +68,13 @@ You can email us at [developer@nwac.us](mailto:developer@nwac.us) to request to 
 
 1. Open a pull request filling out the entire template
 2. Reference any related issues (e.g., "Fixes #123")
-3. Ensure all checks pass (linting, tests, etc.)
-4. Request review from `PR Review Team`
+3. Ensure all checks pass (linting, tests, etc.). Before pushing, run:
+   - `pnpm tsc` and `pnpm lint`
+   - `pnpm test`
+   - `pnpm fallow:audit` (dead code / duplication, see [fallow docs](https://github.com/NWACus/web/blob/main/docs/fallow.md))
+   - `pnpm test:e2e:afp-products` if you touched a native AFP product page (see [e2e mocks](https://github.com/NWACus/web/blob/main/docs/afp-products/e2e-mocks.md))
+4. Request review from `PR Reviewers`
+5. Add the `visual-recap` label if an interactive recap would help review (large or UI-heavy diffs, schema, access control or architecture changes). See [triage labels](https://github.com/NWACus/web/blob/main/docs/agents/triage-labels.md).
 
 
 ### PR Guidelines
